@@ -1,1 +1,12 @@
 
+-- MacroHub Universal Loader
+
+local SCRIPT_URL = "https://raw.githubusercontent.com/chillin-del/macro-center-tsb/refs/heads/main/macrohub"
+
+local success, err = pcall(function()
+    loadstring(game:HttpGet(SCRIPT_URL))()
+end)
+
+if not success then
+    warn("[MacroHub] Failed to load: " .. tostring(err))
+end
