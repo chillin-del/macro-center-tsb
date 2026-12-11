@@ -1702,12 +1702,16 @@ local function buildUI()
     pcall(function() Library:SetTheme("Midnight") end)
     pcall(function() Library:SetAccent(Color3.fromRGB(255, 100, 0)) end)
 
-    local TechsTab   = Window:AddTab("Techs",       "zap")
-    local DefenseTab = Window:AddTab("Defense",     "shield")
-    local PerfTab    = Window:AddTab("Performance", "gauge")
+    local TechsTab    = Window:AddTab("Techs",       "zap")
+    local DefenseTab  = Window:AddTab("Defense",     "shield")
+    local PerfTab     = Window:AddTab("Performance", "gauge")
+    local SettingsTab = Window:AddTab("Settings",    "settings")
 
     BS:Build(TechsTab, DefenseTab, PerfTab)
     BS:Start()
+
+    -- Chillui's built-in Appearance / Menu / Configs (save, load, delete).
+    Library:BuildSettings(SettingsTab)
 end
 
 local okBuild, buildErr = xpcall(buildUI, function(e) return tostring(e).."\n"..debug.traceback() end)
